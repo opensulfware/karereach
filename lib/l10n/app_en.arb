@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "KareReach AI",
+  "@appTitle": {
+    "description": "The application title"
+  },
+  "login": "Login",
+  "@login": {
+    "description": "Login button text"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Home navigation label"
+  }
+}
