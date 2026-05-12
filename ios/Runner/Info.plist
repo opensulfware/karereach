@@ -24,6 +24,17 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- Permission usage descriptions (required by App Store) -->
+	<key>NSCameraUsageDescription</key>
+	<string>KareReach needs camera access to capture patient images for consultations.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>KareReach needs photo library access to attach images to consultations.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>KareReach needs permission to save referral slip images to your photo library.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>KareReach needs microphone access to transcribe voice notes during consultations.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>KareReach uses speech recognition to convert your voice notes to text.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

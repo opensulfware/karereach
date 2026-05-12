@@ -1,49 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:karereach/app/providers/auth_provider.dart';
+import 'package:karereach/app/presentation/screens/auth/login_screen.dart';
+import 'package:karereach/app/presentation/screens/auth/register_screen.dart';
+import 'package:karereach/app/presentation/screens/home/home_shell.dart';
 
-/// GoRouter configuration with auth guard
-/// Redirects unauthenticated users to login screen
-
-// Placeholder screens - will be implemented in later phases
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
-      body: const Center(child: Text('Login Screen - Coming Soon')),
-    );
-  }
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('KareReach AI')),
-      body: const Center(child: Text('Home Screen - Coming Soon')),
-    );
-  }
-}
-
-/// Auth state provider - will be properly implemented in Phase 2
-final authStateProvider = StateProvider<bool>((ref) => false);
-
-/// Router configuration
+/// Router configuration with auth guard
 final routerProvider = Provider<GoRouter>((ref) {
-  final isAuthenticated = ref.watch(authStateProvider);
+  final authState = ref.watch(authProvider);
 
   return GoRouter(
     initialLocation: '/login',
     redirect: (context, state) {
+      final isAuthenticated = authState.isAuthenticated;
       final isLoggingIn = state.matchedLocation == '/login';
+      final isRegistering = state.matchedLocation == '/register';
 
-      // If not authenticated and not on login screen, redirect to login
-      if (!isAuthenticated && !isLoggingIn) {
+      // If not authenticated and not on auth screens, redirect to login
+      if (!isAuthenticated && !isLoggingIn && !isRegistering) {
         return '/login';
       }
 
@@ -57,10 +32,31 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
-      GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(path: '/home', builder: (context, state) => const HomeShell()),
     ],
     errorBuilder: (context, state) => Scaffold(
-      body: Center(child: Text('Page not found: ${state.matchedLocation}')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 64, color: Colors.red),
+            const SizedBox(height: 16),
+            Text(
+              'Page not found',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              state.matchedLocation,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
     ),
   );
 });
